@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+      MARIADB_ROOT_HOST: localhost
       MARIADB_DATABASE: ${DB_NAME:-jeezydevelopment}
       MARIADB_USER: ${DB_USER:-jeffrey}
       MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}

@@ -7,19 +7,23 @@ router.get("/", async function (req, res, next) {
   db.mineral.query(
     "SELECT `playerName`, `playerUUID` FROM `players`;",
     async function (err, status_data, fields) {
-      global.pp = [];
-      Object.keys(status_data).forEach(async function (key) {
-        row = status_data[key];
+      if (err) return next(err);
+
+      let pp = [];
+      Object.keys(status_data).forEach(function (key) {
+        let row = status_data[key];
         pp.push(row.playerName);
       });
 
       db.mineral.query(
         "SELECT * FROM `elo` ORDER BY `elo` DESC;",
         async function (err, gametype_data, fields) {
-          global.gametypes_gamemodes = [];
+          if (err) return next(err);
+
+          let gametypes_gamemodes = [];
 
           Object.keys(gametype_data).forEach(function (key) {
-            row_gametype = gametype_data[key];
+            let row_gametype = gametype_data[key];
             gametypes_gamemodes.push({
               gametype: row_gametype.GAMETYPE,
               players: [],

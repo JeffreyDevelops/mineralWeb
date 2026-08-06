@@ -14,7 +14,7 @@ router.get("/", async function (req, res, next) {
 
       let pp = [];
       Object.keys(data).forEach(function(key) {
-      row = data[key];
+      let row = data[key];
       pp.push(row.playerName);
   });
 

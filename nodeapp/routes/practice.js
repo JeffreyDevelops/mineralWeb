@@ -10,19 +10,23 @@ router.get("/:gametype/:sites", function (req, res, next) {
   db.mineral.query(
     "SELECT `playerName`, `playerUUID` FROM `players`;",
     async function (err, player_data, fields) {
-      var pp = [];
+      if (err) return next(err);
+
+      let pp = [];
       Object.keys(player_data).forEach(function (key) {
-        row = player_data[key];
+        let row = player_data[key];
         pp.push(row.playerName);
       });
 
       db.mineral.query(
         "SELECT * FROM `elo` ORDER BY `elo` DESC;",
         async function (err, gametype_data, fields) {
-          global.gametypes_gamemodes = [];
+          if (err) return next(err);
+
+          let gametypes_gamemodes = [];
 
           Object.keys(gametype_data).forEach(function (key) {
-            row_gametype = gametype_data[key];
+            let row_gametype = gametype_data[key];
             gametypes_gamemodes.push({
               gametype: row_gametype.GAMETYPE,
               players: [],
@@ -104,8 +108,6 @@ router.get("/:gametype/:sites", function (req, res, next) {
           let paginationLeaderboardsData =
             leaderboardsData.find((e) => e.gametype === parameterGametype) ||
             res.redirect("/error");
-
-            console.log(parameterSites);
 
           res.render("practice", {
             pp,

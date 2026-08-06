@@ -51,12 +51,14 @@ app.use(function(err, req, res, next) {
   // render the error page
   res.status(err.status || 500);
         db.mineral.query('SELECT `playerName`, `playerUUID` FROM `players`;',
-        async function (err, data, fields) {
-          var pp = [];
+        function (dbErr, data, fields) {
+          let pp = [];
+          if (!dbErr && data) {
             Object.keys(data).forEach(function(key) {
             let row = data[key];
             pp.push(row.playerName);
         });
+          }
   res.render('error', {pp});
 });
 });

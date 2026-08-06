@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log*
+.git
+.gitignore
+secrets_DB.json
+*.sql
+public/videos
+.env
+Dockerfile
+.dockerignore

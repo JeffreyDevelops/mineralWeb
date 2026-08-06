@@ -1,2 +1,4 @@
-secrets_DB.json 
+node_modules/
+
+secrets_DB.json
 watch2.mp4

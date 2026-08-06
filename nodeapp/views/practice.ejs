@@ -125,8 +125,8 @@
         </script>
         <% }%>
       <% if (currentPage > 1) { %>
-        <a href="/practice/<%= parameter.parameterGametype %>/1">⮈</a>
-        <a href="/practice/<%= parameter.parameterGametype %>/<%= currentPage - 1 %>">🢦</a>
+        <a href="/practice/<%= parameter.parameterGametype %>/1" aria-label="First page">⮈</a>
+        <a href="/practice/<%= parameter.parameterGametype %>/<%= currentPage - 1 %>" aria-label="Previous page">🢦</a>
       <% } %>
     
       <% if (currentPage > 2) { %>
@@ -145,8 +145,8 @@
 
     
       <% if (currentPage < totalPages) { %>
-        <a href="/practice/<%= parameter.parameterGametype %>/<%= currentPage + 1 %>">➩</a>
-        <a href="/practice/<%= parameter.parameterGametype %>/<%= totalPages %>">➲</a>
+        <a href="/practice/<%= parameter.parameterGametype %>/<%= currentPage + 1 %>" aria-label="Next page">➩</a>
+        <a href="/practice/<%= parameter.parameterGametype %>/<%= totalPages %>" aria-label="Last page">➲</a>
         
       <% } %>
     </div>

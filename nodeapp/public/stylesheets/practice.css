@@ -1,8 +1,15 @@
 @font-face {
-    font-family: 'Ubuntu', sans-serif;
-    src: url(../fonts/Ubuntu-Bold.ttf);
+    font-family: 'Ubuntu';
+    src: url(../fonts/Ubuntu-Bold.woff2) format('woff2');
   }
-  
+
+  @font-face {
+    font-family: 'PaginationArrows';
+    src: url(../fonts/NotoSansSymbols2-pagination.woff2) format('woff2');
+    font-display: swap;
+    unicode-range: U+27A9, U+27B2, U+2B88, U+1F8A6;
+  }
+
   body {
     font-family: 'Ubuntu', sans-serif;
     font-weight: bold;
@@ -36,6 +43,7 @@ a:link,a:visited,a:hover,a:active{
 
 .pagination a {
     font-size: min(max(10px, 7vw), 32px);
+    font-family: 'PaginationArrows', 'Ubuntu', sans-serif;
 }
 
   /* ANIMATION */
@@ -93,7 +101,7 @@ a:link,a:visited,a:hover,a:active{
   }
   
   .bg-1 {
-    background-image: url(../images/home-bg.png);
+    background-image: url(../images/home-bg.webp);
     width: 100%;
     height: 20rem;
     background-size: cover;

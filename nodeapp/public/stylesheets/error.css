@@ -1,6 +1,6 @@
 @font-face {
-    font-family: 'Ubuntu', sans-serif;
-    src: url(../fonts/Ubuntu-Bold.ttf);
+    font-family: 'Ubuntu';
+    src: url(../fonts/Ubuntu-Bold.woff2) format('woff2');
   }
   
   body {
@@ -52,7 +52,7 @@
   }
   
   .bg-1 {
-    background-image: url(../images/home-bg.png);
+    background-image: url(../images/home-bg.webp);
     width: 100%;
     height: 37.53rem;
     background-size: cover;

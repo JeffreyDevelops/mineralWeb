@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var compression = require('compression');
 var router = express.Router();
 let db=require('./database');
 var indexRouter = require('./routes/home');
@@ -13,6 +14,8 @@ var teamRouter = require('./routes/team');
 var rulesRouter = require('./routes/rules');
 ;
 var app = express();
+
+app.use(compression());
 
 // view engine setup
 app.use('/', indexRouter);
@@ -51,7 +54,7 @@ app.use(function(err, req, res, next) {
         async function (err, data, fields) {
           var pp = [];
             Object.keys(data).forEach(function(key) {
-            row = data[key];
+            let row = data[key];
             pp.push(row.playerName);
         });
   res.render('error', {pp});
